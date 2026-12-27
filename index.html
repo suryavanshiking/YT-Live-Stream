@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="YT Live 24/7" />
+
+  <!-- ===== PRIMARY SEO META TAGS ===== -->
+  <title>YT Live Stream 24/7 — Free YouTube Playlist &amp; GDrive Live Streamer | Media Byte</title>
+  <meta name="description" content="Run YT Live Stream 24/7 for free using your YouTube playlists or Google Drive MP4 videos with zero server cost. Lightweight OBS alternative built by Media Byte (Developer: Deep Suryavanshi)." />
+  <meta name="keywords" content="YT Live Stream 24/7, Live Stream 247, 24/7 YouTube live stream free, stream YouTube playlist live, Google Drive to YouTube live, GitHub Actions YouTube live, free OBS alternative, Media Byte, Deep Suryavanshi, digital marketing agency, web development" />
+  <meta name="author" content="Deep Suryavanshi - Media Byte" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mediabyte.in/" />
+
+  <!-- ===== OPEN GRAPH ===== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="YT Live Stream 24/7 — Free 24/7 YouTube Live Streamer" />
+  <meta property="og:description" content="Go live 24/7 on YouTube using playlists or Google Drive videos with zero server load. Made by Media Byte (Developer: Deep Suryavanshi)." />
+  <meta property="og:url" content="https://mediabyte.in/" />
+  <meta property="og:site_name" content="Media Byte - YT Live Stream 24/7" />
+
+  <!-- ===== SECURITY: CSP & REFERRER ===== -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://accounts.google.com https://www.googleapis.com https://lh3.googleusercontent.com; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com;" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- ===== JSON-LD SEO SCHEMA ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "YT Live Stream 24/7",
+    "operatingSystem": "Web Browser, Android, iOS",
+    "applicationCategory": "MultimediaApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "creator": {
+      "@type": "Organization",
+      "name": "Media Byte",
+      "url": "https://mediabyte.in",
+      "email": "mediabyte247@gmail.com"
+    },
+    "author": { "@type": "Person", "name": "Deep Suryavanshi" }
+  }
+  </script>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    :root {
+      --bg: #060913;
+      --bg-glow: radial-gradient(circle at 20% 0%, rgba(239, 68, 68, 0.18), transparent 42%),
+                 radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.14), transparent 42%);
+      --surface: rgba(15, 23, 42, 0.85);
+      --card: rgba(19, 28, 49, 0.92);
+      --border: rgba(148, 163, 184, 0.18);
+      --accent: #ff0000;
+      --accent-dark: #cc0000;
+      --accent-glow: rgba(255, 0, 0, 0.42);
+      --blue: #3b82f6;
+      --green: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 86px;
+    }
+
+    /* ===== DESKTOP TOP NAVBAR ===== */
+    .top-nav {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(6, 9, 19, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: #fff; font-weight: 800; font-size: 1.12rem;
+    }
+    .yt-logo-badge {
+      width: 40px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, #ff1e1e, #cc0000);
+      display: grid; place-items: center;
+      box-shadow: 0 4px 14px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff !important; padding: 8px 15px; border-radius: 999px;
+      font-size: 0.82rem !important; font-weight: 700 !important;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+
+    /* ===== MOBILE BOTTOM APP NAVIGATION ===== */
+    .bottom-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+      background: rgba(10, 15, 29, 0.95);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      justify-content: space-around; align-items: center;
+    }
+    .bottom-nav a {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      text-decoration: none; color: var(--muted); font-size: 0.67rem; font-weight: 600;
+      padding: 4px 8px; border-radius: 12px; transition: 0.2s;
+    }
+    .bottom-nav a .b-ico { font-size: 1.2rem; line-height: 1.2; }
+    .bottom-nav a.active, .bottom-nav a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+
+    /* ===== LAYOUT & HERO ===== */
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
+    section { padding: 38px 0; }
+    .hero { text-align: center; padding: 44px 0 24px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 0, 0, 0.14); color: #fca5a5;
+      border: 1px solid rgba(255, 0, 0, 0.35);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      text-decoration: none; margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      margin: 0 0 12px; line-height: 1.18; font-weight: 900;
+      background: linear-gradient(to right, #ffffff, #e2e8f0, #fca5a5);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted); max-width: 680px; margin: 0 auto 24px;
+      font-size: clamp(0.95rem, 2vw, 1.06rem);
+    }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* ===== STATS ===== */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 26px 0 8px; }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 10px; text-align: center;
+    }
+    .stat-box .s-ico { font-size: 1.4rem; margin-bottom: 4px; }
+    .stat-box strong { display: block; font-size: 1.02rem; color: #fff; }
+    .stat-box span { font-size: 0.75rem; color: var(--muted); }
+
+    /* ===== CARDS & GRIDS ===== */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    h2 { font-size: 1.5rem; margin: 0 0 16px; display: flex; align-items: center; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .feature-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; transition: 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-2px); border-color: rgba(255, 0, 0, 0.4); }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255,255,255,0.06); display: grid; place-items: center;
+      font-size: 1.4rem; margin-bottom: 12px;
+    }
+    .feature-card h3 { margin: 0 0 6px; font-size: 1.04rem; }
+    .feature-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* ===== BUTTONS & FORMS ===== */
+    .btn {
+      background: linear-gradient(135deg, #ff1e1e, #cc0000);
+      color: #fff; border: none; padding: 12px 20px; border-radius: 12px;
+      font-weight: 700; cursor: pointer; font-size: 0.93rem; transition: 0.2s;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 4px 16px rgba(255, 0, 0, 0.3);
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 16px rgba(59,130,246,0.3); }
+    .btn-green { background: linear-gradient(135deg, #22c55e, #16a34a); color: #052e16; box-shadow: 0 4px 16px rgba(34,197,94,0.25); }
+    .btn-secondary { background: rgba(255,255,255,0.08); color: #fff; box-shadow: none; border: 1px solid var(--border); }
+
+    .auth-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .profile-box { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--green); object-fit: cover; background: #1e293b; }
+    .profile-name { font-weight: 700; font-size: 0.98rem; margin: 0; }
+    .profile-email { font-size: 0.82rem; color: var(--muted); margin: 0; }
+    .security-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(34, 197, 94, 0.12); color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    }
+
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: rgba(2, 6, 23, 0.7); padding: 6px; border-radius: 14px;
+      border: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 11px 10px; border: none; background: transparent;
+      color: var(--muted); border-radius: 10px; cursor: pointer;
+      font-weight: 700; font-size: 0.88rem; transition: 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ff1e1e, #b91c1c);
+      color: #fff; box-shadow: 0 4px 12px rgba(255,0,0,0.35);
+    }
+
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0; }
+    input[type="text"], input[type="email"], input[type="password"], textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: #020617;
+      color: #fff; font-size: 0.94rem; margin-bottom: 14px;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .checkbox-wrap { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer; }
+    .list-box {
+      background: #020617; border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px; max-height: 220px; overflow-y: auto; margin-bottom: 14px;
+    }
+    .list-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-bottom: 1px solid #1e293b; cursor: pointer; border-radius: 8px;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .list-item:hover { background: #1e293b; }
+    .list-item small { color: var(--muted); white-space: nowrap; }
+    .code-box {
+      background: #020617; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; overflow-x: auto; font-family: monospace; font-size: 0.82rem;
+      line-height: 1.5; color: #67e8f9; white-space: pre; margin-top: 8px;
+    }
+    .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .note { font-size: 0.82rem; color: var(--muted); margin: 4px 0 12px; }
+
+    .backlink-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #60a5fa; text-decoration: none; font-weight: 700;
+      border-bottom: 1px dashed rgba(96, 165, 250, 0.5);
+    }
+    .backlink-pill:hover { color: #93c5fd; }
+
+    .kw-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .kw-tag {
+      font-size: 0.76rem; color: #cbd5e1; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
+    }
+
+    details {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px 18px; margin-bottom: 10px;
+    }
+    summary { font-weight: 700; cursor: pointer; font-size: 0.94rem; }
+    details p { color: var(--muted); font-size: 0.88rem; margin: 10px 0 0; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 30px 20px;
+      text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 20px;
+    }
+    footer a { color: #60a5fa; text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%);
+      background: var(--green); color: #052e16; padding: 10px 20px;
+      border-radius: 999px; font-weight: 800; font-size: 0.88rem;
+      display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.45); z-index: 100;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .bottom-nav { display: flex; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 26px 0 16px; }
+      .card { padding: 16px; border-radius: 16px; }
+      section { padding: 26px 0; }
+      .tab-btn { font-size: 0.82rem; padding: 10px 6px; }
+    }
+    @media (min-width: 769px) {
+      body { padding-bottom: 0; }
+      .toast { bottom: 26px; left: auto; right: 26px; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Desktop Sticky Navbar -->
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <span class="yt-logo-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </span>
+        <span>YT Live Stream 24/7</span>
+      </a>
+      <div class="nav-links">
+        <a href="#studio">🎬 Studio</a>
+        <a href="#features">⚡ Features</a>
+        <a href="#security">🛡️ Security</a>
+        <a href="#about">👨‍💻 About Us</a>
+        <a href="#contact">✉️ Contact</a>
+        <a href="https://mediabyte.in" target="_blank" rel="noopener" class="nav-cta">🌐 Media Byte ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="home">
+    <!-- Hero Section -->
+    <section class="hero">
+      <a href="https://mediabyte.in" target="_blank" rel="noopener" class="hero-badge">
+        🚀 Made by Media Byte · Developer: Deep Suryavanshi ↗
+      </a>
+      <h1>YT Live Stream 24/7<br />With Zero Server Cost</h1>
+      <p>
+        Stream your existing <strong>YouTube Playlists 📺</strong> or <strong>Google Drive Videos ☁️</strong> live 24/7 using GitHub Actions and FFmpeg. Fast, lightweight, mobile app-ready, and built for creators who want reliable non-stop broadcasting without heavy PC hardware.
+      </p>
+      <div class="hero-actions">
+        <a href="#studio" class="btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+          Open Live Studio
+        </a>
+        <a href="https://mediabyte.in" target="_blank" rel="noopener" class="btn btn-blue">🌐 Visit mediabyte.in</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="s-ico">💰</div><strong>₹0 Cost</strong><span>GitHub Actions</span></div>
+        <div class="stat-box"><div class="s-ico">💾</div><strong>0 MB Load</strong><span>Playlist Stream</span></div>
+        <div class="stat-box"><div class="s-ico">🔐</div><strong>RAM-Only</strong><span>No Data Stored</span></div>
+        <div class="stat-box"><div class="s-ico">📱</div><strong>App Ready</strong><span>Mobile + Desktop</span></div>
+      </div>
+    </section>
+
+    <!-- Live Studio Tool -->
+    <section id="studio" style="padding-top: 8px;">
+      <!-- Google Sign-In Card -->
+      <div class="card">
+        <div class="auth-bar">
+          <div id="loggedOutView">
+            <span class="security-pill">🔒 Read-Only · RAM-Only Session</span>
+            <p class="note" style="margin:6px 0 0;">Sign in with Gmail to auto-load your YouTube playlists &amp; Drive MP4 videos, or paste links directly below.</p>
+          </div>
+          <div id="loggedInView" class="profile-box hidden">
+            <img id="userAvatar" class="avatar" src="" alt="User Profile Photo" />
+            <div>
+              <p id="userName" class="profile-name">User Name</p>
+              <p id="userEmail" class="profile-email">user@gmail.com</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-blue" id="googleLoginBtn" onclick="connectGoogle()">🔐 Sign in with Google</button>
+            <button class="btn btn-secondary hidden" id="googleLogoutBtn" onclick="logoutGoogle()">🚪 Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stream Generator Card -->
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchMode('playlist')" id="tab-playlist">📺 YT Playlist</button>
+          <button class="tab-btn" onclick="switchMode('gdrive')" id="tab-gdrive">☁️ GDrive Video</button>
+        </div>
+
+        <div id="mode-playlist">
+          <div id="ytPickerWrap" class="hidden">
+            <label>📂 Your Channel Playlists (Tap to select)</label>
+            <div class="list-box" id="ytPlaylistList"></div>
+          </div>
+          <label for="playlistUrl">🔗 YouTube Playlist Link (Public or Unlisted)</label>
+          <input type="text" id="playlistUrl" placeholder="https://www.youtube.com/playlist?list=PLxxxxxxxx" autocomplete="off" />
+        </div>
+
+        <div id="mode-gdrive" class="hidden">
+          <div id="drivePickerWrap" class="hidden">
+            <label>🎞️ Your Drive MP4 Videos (Tap to select)</label>
+            <div class="list-box" id="driveVideoList"></div>
+          </div>
+          <label for="gdriveLink">🔗 Google Drive Video Link or File ID</label>
+          <input type="text" id="gdriveLink" placeholder="https://drive.google.com/file/d/1AbCdEfGh.../view?usp=sharing" autocomplete="off" />
+          <p class="note">⚠️ Set Drive sharing to <strong>"Anyone with the link" (Viewer)</strong> so GitHub Actions can read it.</p>
+        </div>
+
+        <label for="streamKey">🔑 YouTube Stream Key (Stays inside your browser)</label>
+        <input type="password" id="streamKey" placeholder="xxxx-xxxx-xxxx-xxxx-xxxx" autocomplete="off" spellcheck="false" />
+
+        <div class="row">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="loopToggle" checked />
+            🔁 24/7 Infinite Loop
+          </label>
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="showKeyToggle" onchange="toggleKey()" />
+            👁️ Show Key
+          </label>
+        </div>
+
+        <button class="btn" style="width:100%; font-size:1rem; padding:14px;" onclick="generateConfig()">
+          ⚡ Generate YT Live Stream 24/7 Workflow
+        </button>
+      </div>
+
+      <!-- Output Card -->
+      <div class="card hidden" id="outputCard">
+        <h3 style="margin-top:0;">1️⃣ GitHub Repository Secrets</h3>
+        <p class="note">Add these in GitHub Repo → <strong>Settings → Secrets and variables → Actions</strong>:</p>
+        <div class="code-box" id="secretsOutput"></div>
+
+        <h3 style="margin-top:18px;">2️⃣ Workflow File (<code>.github/workflows/live.yml</code>)</h3>
+        <div class="code-box" id="yamlOutput"></div>
+        <div class="actions">
+          <button class="btn btn-green" onclick="copyText('yamlOutput')">📋 Copy live.yml</button>
+          <button class="btn btn-secondary" onclick="downloadYaml()">⬇️ Download live.yml</button>
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--border); margin:20px 0;" />
+
+        <h3 style="margin-top:0;">3️⃣ Instant Local PC Command (FFmpeg)</h3>
+        <div class="code-box" id="cmdOutput"></div>
+        <div class="actions">
+          <button class="btn btn-secondary" onclick="copyText('cmdOutput')">📋 Copy Command</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+      <h2>⚡ Built for Speed &amp; Creators</h2>
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="feature-icon">📺</div>
+          <h3>Zero-Storage Playlists</h3>
+          <p>Stream existing YouTube playlists directly using <code>yt-dlp</code> + <code>FFmpeg (-c copy)</code> without wasting disk space or re-uploading videos.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">☁️</div>
+          <h3>Google Drive Loop</h3>
+          <p>Upload any MP4 video to Drive once and loop it 24/7 using free GitHub Actions runners — ideal for music, lo-fi, devotional, and news channels.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>App Feel on Mobile</h3>
+          <p>Open on Android or iPhone for a clean bottom-nav app interface; open on desktop for a full studio landing-page experience.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Section -->
+    <section id="security">
+      <h2>🛡️ Account Security &amp; Privacy</h2>
+      <div class="card">
+        <div class="grid-3">
+          <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>RAM-Only Memory</h3>
+            <p>Your Google token and Stream Key live only in temporary browser memory — never saved in databases, cookies, or <code>localStorage</code>.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">👁️</div>
+            <h3>Read-Only Scopes</h3>
+            <p>Google login only requests view access for profile, email, playlists, and Drive videos — zero edit, upload, or delete rights.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🧹</div>
+            <h3>1-Tap Revoke</h3>
+            <p>Tap <strong>Logout</strong> anytime to immediately revoke your Google access token and wipe all fields clean.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Keyword-Rich About Us Section -->
+    <section id="about">
+      <h2>👨‍💻 About Us — Media Byte</h2>
+      <div class="card">
+        <p style="margin-top:0;">
+          <strong>YT Live Stream 24/7</strong> is a free, lightweight, browser-based live streaming workflow generator built by
+          <a href="https://mediabyte.in" target="_blank" rel="noopener" class="backlink-pill">Media Byte ↗</a>
+          and developed by <strong>Deep Suryavanshi</strong>. Designed specifically for YouTube creators, independent musicians, devotional channels, podcasters, educators, and small businesses, this platform removes the need for expensive 24/7 VPS servers, complex OBS Studio setups, or heavy desktop computers.
+        </p>
+        <p style="color:var(--muted);">
+          By combining <strong>YouTube Playlist streaming</strong> (zero-storage direct stream via <code>yt-dlp</code>), <strong>Google Drive MP4 looping</strong>, and automated <strong>GitHub Actions + FFmpeg</strong> pipelines, creators can keep their channels active around the clock while retaining full ownership of their Google account, YouTube Stream Key, and repository.
+        </p>
+        <p style="color:var(--muted); margin-bottom:14px;">
+          Behind this tool, <a href="https://mediabyte.in" target="_blank" rel="noopener" class="backlink-pill">Media Byte (mediabyte.in)</a> provides full-stack <strong>digital marketing</strong>, <strong>web development</strong>, <strong>YouTube channel SEO &amp; growth</strong>, <strong>branding</strong>, and <strong>music distribution</strong> services to help creators and brands scale online efficiently.
+        </p>
+        <div class="kw-tags">
+          <span class="kw-tag">YT Live Stream 24/7</span>
+          <span class="kw-tag">Free YouTube Live Streamer</span>
+          <span class="kw-tag">Playlist to Live Stream</span>
+          <span class="kw-tag">Google Drive to YouTube Live</span>
+          <span class="kw-tag">OBS Alternative</span>
+          <span class="kw-tag">GitHub Actions FFmpeg</span>
+          <span class="kw-tag">Media Byte</span>
+          <span class="kw-tag">Deep Suryavanshi</span>
+        </div>
+        <div style="margin-top:18px;">
+          <a href="https://mediabyte.in" target="_blank" rel="noopener" class="btn btn-blue">🌐 Visit Official Website — mediabyte.in ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact">
+      <h2>✉️ Contact Us</h2>
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <h3 style="margin-top:0;">Need Help or Custom Setup?</h3>
+            <p class="note" style="font-size:0.9rem;">
+              Have a question about <strong>YT Live Stream 24/7</strong>, want custom 24/7 streaming automation, or looking for web development &amp; YouTube growth services from <a href="https://mediabyte.in" target="_blank" rel="noopener" class="backlink-pill">Media Byte</a>? Reach out directly!
+            </p>
+            <div class="feature-card" style="margin-top:12px;">
+              <p style="margin:0 0 8px;"><strong>📧 Direct Email:</strong> <a href="mailto:mediabyte247@gmail.com" style="color:#60a5fa; text-decoration:none;">mediabyte247@gmail.com</a></p>
+              <p style="margin:0 0 8px;"><strong>🌐 Website:</strong> <a href="https://mediabyte.in" target="_blank" rel="noopener" style="color:#60a5fa; text-decoration:none;">https://mediabyte.in</a></p>
+              <p style="margin:0;"><strong>👨‍💻 Developer:</strong> Deep Suryavanshi (Media Byte)</p>
+            </div>
+          </div>
+
+          <form id="contactForm" onsubmit="sendEmail(event)">
+            <label for="cName">Your Name</label>
+            <input type="text" id="cName" placeholder="e.g. Rahul Sharma" required />
+
+            <label for="cEmail">Your Email</label>
+            <input type="email" id="cEmail" placeholder="you@gmail.com" required />
+
+            <label for="cSubject">Subject</label>
+            <input type="text" id="cSubject" placeholder="Support / Custom Live Setup / Feedback" required />
+
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" placeholder="Write your message here..." required></textarea>
+
+            <div class="actions" style="margin-top:0;">
+              <button type="submit" class="btn">📨 Send Email</button>
+              <button type="button" class="btn btn-secondary" onclick="openGmailWeb()">Open in Gmail</button>
+            </div>
+            <p class="note" style="margin-bottom:0; margin-top:8px;">Messages open directly in your email app addressed to <strong>mediabyte247@gmail.com</strong>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2>❓ Quick FAQ</h2>
+      <details>
+        <summary>Is my Stream Key safe on a Public GitHub repo?</summary>
+        <p>Yes — store it inside GitHub <strong>Settings → Secrets and variables → Actions</strong>. GitHub encrypts secrets so nobody can read or copy them.</p>
+      </details>
+      <details>
+        <summary>Does this site store my Gmail password or data?</summary>
+        <p>No. Login is handled directly by Google OAuth, and all data stays inside your browser until you close or logout.</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:6px;">
+      <span class="yt-logo-badge" style="width:28px; height:20px; border-radius:6px;" aria-hidden="true">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+      <strong>YT Live Stream 24/7</strong> — Free YouTube Live Workflow Generator
+    </div>
+    <div>
+      Made with ❤️ by <a href="https://mediabyte.in" target="_blank" rel="noopener">Media Byte</a> &nbsp;·&nbsp; Developer: <strong>Deep Suryavanshi</strong>
+    </div>
+    <div style="margin-top:6px; font-size:0.82rem;">
+      Contact: <a href="mailto:mediabyte247@gmail.com">mediabyte247@gmail.com</a> &nbsp;·&nbsp; &copy; 2026 <a href="https://mediabyte.in" target="_blank" rel="noopener">mediabyte.in</a>
+    </div>
+  </footer>
+
+  <!-- Mobile App Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <a href="#home" class="active"><span class="b-ico">🏠</span>Home</a>
+    <a href="#studio"><span class="b-ico">▶️</span>Studio</a>
+    <a href="#about"><span class="b-ico">ℹ️</span>About</a>
+    <a href="#contact"><span class="b-ico">✉️</span>Contact</a>
+    <a href="https://mediabyte.in" target="_blank" rel="noopener"><span class="b-ico">🌐</span>Media Byte</a>
+  </nav>
+
+  <div class="toast" id="toast">✅ Copied!</div>
+
+  <script>
+    // ======= ADD YOUR GOOGLE OAUTH CLIENT ID HERE =======
+    const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+    // ====================================================
+
+    const SCOPES = 'openid email profile https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/drive.readonly';
+    let tokenClient = null;
+    let accessToken = null;
+    let currentMode = 'playlist';
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById('tab-playlist').classList.toggle('active', mode === 'playlist');
+      document.getElementById('tab-gdrive').classList.toggle('active', mode === 'gdrive');
+      document.getElementById('mode-playlist').classList.toggle('hidden', mode !== 'playlist');
+      document.getElementById('mode-gdrive').classList.toggle('hidden', mode !== 'gdrive');
+    }
+
+    function toggleKey() {
+      document.getElementById('streamKey').type = document.getElementById('showKeyToggle').checked ? 'text' : 'password';
+    }
+
+    function connectGoogle() {
+      if (GOOGLE_CLIENT_ID.startsWith('YOUR_GOOGLE_CLIENT_ID')) {
+        alert('Add your Google OAuth Client ID inside index.html to enable auto-fetch. Manual link paste works immediately!');
+        return;
+      }
+      if (!tokenClient) {
+        tokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: GOOGLE_CLIENT_ID,
+          scope: SCOPES,
+          callback: (resp) => {
+            if (resp.error) { alert('Sign-in cancelled or failed.'); return; }
+            accessToken = resp.access_token;
+            onGoogleConnected();
+          }
+        });
+      }
+      tokenClient.requestAccessToken({ prompt: 'consent' });
+    }
+
+    async function onGoogleConnected() {
+      document.getElementById('loggedOutView').classList.add('hidden');
+      document.getElementById('loggedInView').classList.remove('hidden');
+      document.getElementById('googleLoginBtn').classList.add('hidden');
+      document.getElementById('googleLogoutBtn').classList.remove('hidden');
+      await Promise.all([loadUserProfile(), loadYouTubePlaylists(), loadDriveVideos()]);
+    }
+
+    function logoutGoogle() {
+      if (accessToken) google.accounts.oauth2.revoke(accessToken, () => {});
+      accessToken = null;
+      document.getElementById('userAvatar').src = '';
+      document.getElementById('userName').textContent = '';
+      document.getElementById('userEmail').textContent = '';
+      document.getElementById('streamKey').value = '';
+      document.getElementById('loggedOutView').classList.remove('hidden');
+      document.getElementById('loggedInView').classList.add('hidden');
+      document.getElementById('googleLoginBtn').classList.remove('hidden');
+      document.getElementById('googleLogoutBtn').classList.add('hidden');
+      document.getElementById('ytPickerWrap').classList.add('hidden');
+      document.getElementById('drivePickerWrap').classList.add('hidden');
+      document.getElementById('ytPlaylistList').textContent = '';
+      document.getElementById('driveVideoList').textContent = '';
+      showToast('🔒 Token revoked & cleared!');
+    }
+
+    async function loadUserProfile() {
+      try {
+        const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+          headers: { Authorization: 'Bearer ' + accessToken }
+        });
+        const data = await res.json();
+        document.getElementById('userName').textContent = data.name || 'Google User';
+        document.getElementById('userEmail').textContent = data.email || '';
+        if (data.picture) document.getElementById('userAvatar').src = data.picture;
+      } catch (e) {
+        document.getElementById('userName').textContent = 'Connected Account';
+      }
+    }
+
+    async function loadYouTubePlaylists() {
+      const wrap = document.getElementById('ytPickerWrap');
+      const list = document.getElementById('ytPlaylistList');
+      list.textContent = '⏳ Loading playlists...';
+      wrap.classList.remove('hidden');
+      try {
+        const res = await fetch('https://www.googleapis.com/youtube/v3/playlists?part=snippet,contentDetails&mine=true&maxResults=25', {
+          headers: { Authorization: 'Bearer ' + accessToken }
+        });
+        const data = await res.json();
+        list.textContent = '';
+        if (!data.items || data.items.length === 0) {
+          list.textContent = 'No playlists found.';
+          return;
+        }
+        data.items.forEach(pl => {
+          const item = document.createElement('div');
+          item.className = 'list-item';
+          const title = document.createElement('span');
+          title.textContent = '📺 ' + pl.snippet.title;
+          const count = document.createElement('small');
+          count.textContent = pl.contentDetails.itemCount + ' videos';
+          item.appendChild(title);
+          item.appendChild(count);
+          item.onclick = () => {
+            document.getElementById('playlistUrl').value = 'https://www.youtube.com/playlist?list=' + pl.id;
+            showToast('✅ Playlist selected!');
+          };
+          list.appendChild(item);
+        });
+      } catch (e) {
+        list.textContent = 'Could not load playlists.';
+      }
+    }
+
+    async function loadDriveVideos() {
+      const wrap = document.getElementById('drivePickerWrap');
+      const list = document.getElementById('driveVideoList');
+      list.textContent = '⏳ Loading Drive videos...';
+      wrap.classList.remove('hidden');
+      try {
+        const q = encodeURIComponent("mimeType contains 'video/' and trashed = false");
+        const res = await fetch('https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id,name,size)&pageSize=25', {
+          headers: { Authorization: 'Bearer ' + accessToken }
+        });
+        const data = await res.json();
+        list.textContent = '';
+        if (!data.files || data.files.length === 0) {
+          list.textContent = 'No videos found in Drive.';
+          return;
+        }
+        data.files.forEach(f => {
+          const item = document.createElement('div');
+          item.className = 'list-item';
+          const name = document.createElement('span');
+          name.textContent = '🎞️ ' + f.name;
+          const size = document.createElement('small');
+          size.textContent = f.size ? (f.size / (1024 * 1024)).toFixed(1) + ' MB' : 'video';
+          item.appendChild(name);
+          item.appendChild(size);
+          item.onclick = () => {
+            document.getElementById('gdriveLink').value = f.id;
+            showToast('✅ Video selected!');
+          };
+          list.appendChild(item);
+        });
+      } catch (e) {
+        list.textContent = 'Could not load Drive videos.';
+      }
+    }
+
+    function extractDriveId(input) {
+      input = input.trim();
+      const match = input.match(/\/d\/([a-zA-Z0-9_-]+)/) || input.match(/id=([a-zA-Z0-9_-]+)/);
+      return match ? match[1] : input;
+    }
+
+    function generateConfig() {
+      const streamKey = document.getElementById('streamKey').value.trim() || 'YOUR_STREAM_KEY';
+      const loop = document.getElementById('loopToggle').checked;
+      let secretsText = '', yaml = '', cmd = '';
+
+      if (currentMode === 'playlist') {
+        const playlistUrl = document.getElementById('playlistUrl').value.trim();
+        if (!playlistUrl) { alert('Please select or paste a YouTube Playlist URL.'); return; }
+        secretsText = 'YOUTUBE_STREAM_KEY = ' + streamKey + '\nPLAYLIST_URL       = ' + playlistUrl;
+        const loopStart = loop ? 'while true; do\n            ' : '';
+        const loopEnd = loop ? '\n          done' : '';
+        yaml = `name: YT Live Stream 24/7 (Playlist)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */5 * * *'
+
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Install FFmpeg & yt-dlp
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip
+          pip install -U yt-dlp
+
+      - name: Stream Playlist to YouTube Live
+        run: |
+          ${loopStart}yt-dlp -f "best[ext=mp4]/best" -g "\${{ secrets.PLAYLIST_URL }}" | while read -r url; do
+            ffmpeg -re -i "$url" -c copy -f flv "rtmp://a.rtmp.youtube.com/live2/\${{ secrets.YOUTUBE_STREAM_KEY }}" || true
+          done${loopEnd}`;
+        cmd = `yt-dlp -f "best[ext=mp4]/best" -g "${playlistUrl}" | while read -r url; do ffmpeg -re -i "$url" -c copy -f flv "rtmp://a.rtmp.youtube.com/live2/${streamKey}"; done`;
+      } else {
+        const raw = document.getElementById('gdriveLink').value.trim();
+        if (!raw) { alert('Please select or paste a Google Drive video link/ID.'); return; }
+        const fileId = extractDriveId(raw);
+        const loopFlag = loop ? '-stream_loop -1 ' : '';
+        secretsText = 'YOUTUBE_STREAM_KEY = ' + streamKey + '\nGDRIVE_FILE_ID     = ' + fileId;
+        yaml = `name: YT Live Stream 24/7 (GDrive)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */5 * * *'
+
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Install FFmpeg & gdown
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip
+          pip install gdown
+
+      - name: Download Video from Google Drive
+        run: |
+          gdown "https://drive.google.com/uc?id=\${{ secrets.GDRIVE_FILE_ID }}" -O video.mp4
+
+      - name: Stream to YouTube Live
+        run: |
+          ffmpeg -re ${loopFlag}-i video.mp4 -c copy -f flv "rtmp://a.rtmp.youtube.com/live2/\${{ secrets.YOUTUBE_STREAM_KEY }}"`;
+        cmd = `ffmpeg -re ${loopFlag}-i "video.mp4" -c copy -f flv "rtmp://a.rtmp.youtube.com/live2/${streamKey}"`;
+      }
+
+      document.getElementById('secretsOutput').textContent = secretsText;
+      document.getElementById('yamlOutput').textContent = yaml;
+      document.getElementById('cmdOutput').textContent = cmd;
+      document.getElementById('outputCard').classList.remove('hidden');
+      document.getElementById('outputCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function buildContactPayload() {
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const subject = document.getElementById('cSubject').value.trim() || 'YT Live Stream 24/7 Inquiry';
+      const message = document.getElementById('cMessage').value.trim();
+      const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+      return { subject, body };
+    }
+
+    function sendEmail(e) {
+      e.preventDefault();
+      const { subject, body } = buildContactPayload();
+      window.location.href = `mailto:mediabyte247@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showToast('📧 Opening email app...');
+    }
+
+    function openGmailWeb() {
+      const { subject, body } = buildContactPayload();
+      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=mediabyte247@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2200);
+    }
+
+    function copyText(id) {
+      navigator.clipboard.writeText(document.getElementById(id).textContent).then(() => showToast('✅ Copied!'));
+    }
+
+    function downloadYaml() {
+      const blob = new Blob([document.getElementById('yamlOutput').textContent], { type: 'text/yaml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'live.yml';
+      a.click();
+    }
+  </script>
+</body>
+</html>
