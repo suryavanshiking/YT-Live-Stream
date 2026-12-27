@@ -1,0 +1,51 @@
+name: YT Live Stream 24/7
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Streaming Mode chunein'
+        required: true
+        default: 'playlist'
+        type: choice
+        options:
+          - playlist
+          - gdrive
+  schedule:
+    # Har 5 ghante me auto-restart (GitHub 6hr max run limit ke liye)
+    - cron: '0 */5 * * *'
+
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+
+    steps:
+      - name: Install FFmpeg, yt-dlp & gdown
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip
+          pip install -U yt-dlp gdown
+
+      - name: Stream YouTube Playlist (Zero Storage)
+        if: ${{ github.event.inputs.mode == 'playlist' || github.event_name == 'schedule' }}
+        run: |
+          if [ -z "${{ secrets.PLAYLIST_URL }}" ]; then
+            echo "Error: PLAYLIST_URL secret set nahi hai."
+            exit 1
+          fi
+          while true; do
+            yt-dlp -f "best[ext=mp4]/best" -g "${{ secrets.PLAYLIST_URL }}" | while read -r url; do
+              ffmpeg -re -i "$url" -c copy -f flv "rtmp://a.rtmp.youtube.com/live2/${{ secrets.YOUTUBE_STREAM_KEY }}" || true
+            done
+          done
+
+      - name: Stream Google Drive Video (Loop)
+        if: ${{ github.event.inputs.mode == 'gdrive' }}
+        run: |
+          if [ -z "${{ secrets.GDRIVE_FILE_ID }}" ]; then
+            echo "Error: GDRIVE_FILE_ID secret set nahi hai."
+            exit 1
+          fi
+          gdown "https://drive.google.com/uc?id=${{ secrets.GDRIVE_FILE_ID }}" -O video.mp4
+          ffmpeg -re -stream_loop -1 -i video.mp4 -c copy -f flv "rtmp://a.rtmp.youtube.com/live2/${{ secrets.YOUTUBE_STREAM_KEY }}"
